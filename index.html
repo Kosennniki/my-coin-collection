@@ -85,4 +85,33 @@ function calc(){let fine=(Number(w.value)||0)*(Number(p.value)||0),val=fine*(Num
 function openInquiry(name){document.getElementById('item').value=name;document.getElementById('inquiry').showModal()}
 function copyInquiry(){let t='商品：'+document.getElementById('item').value+'\n名前：'+document.getElementById('buyer').value+'\n内容：'+document.getElementById('message').value;navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='コピーしました').catch(()=>document.getElementById('copied').textContent='コピーできませんでした。文章を選択してコピーしてください。')}
 </script>
+<section id="coin-gallery" style="padding:50px 20px; background:#111827; color:white; text-align:center;">
+  <h2 style="font-size:32px;">🪙 コイン図鑑</h2>
+  <p style="color:#cbd5e1;">世界のコインと銀貨のコレクション</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; max-width:1000px; margin:30px auto;">
+
+    <div style="background:#1f2937; padding:20px; border-radius:12px;">
+      <div style="font-size:45px;">🪙</div>
+      <h3>フランス 5フラン</h3>
+      <p>発行年：1831年</p>
+      <p>銀貨・大型クラウンサイズ</p>
+    </div>
+
+    <div style="background:#1f2937; padding:20px; border-radius:12px;">
+      <div style="font-size:45px;">🪙</div>
+      <h3>ブルガリア 5レヴァ</h3>
+      <p>発行年：1970年</p>
+      <p>銀貨・プルーフタイプ</p>
+    </div>
+
+    <div style="background:#1f2937; padding:20px; border-radius:12px;">
+      <div style="font-size:45px;">🪙</div>
+      <h3>スウェーデン 1クローナ</h3>
+      <p>発行年：1949年</p>
+      <p>銀貨</p>
+    </div>
+
+  </div>
+</section>
 </body></html>
