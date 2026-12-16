@@ -1,134 +1,167 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Coin Collection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY COIN SHOP | 世界のコイン専門店</title>
+<meta name="description" content="世界のコインを取り扱うMY COIN SHOP。商品情報や価格、販売状況をご覧いただけます。">
 <style>
-:root{--bg:#101216;--panel:#1b2028;--gold:#d7b56d;--muted:#aeb6c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252b35,#101216 55%);color:#f3f0e8;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.6}
-header{text-align:center;padding:54px 20px 38px;border-bottom:1px solid #343b46}
-.brand{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
-h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.5rem);margin:8px 0;color:#f5e8c8}
-header p,.muted{color:var(--muted)}main{max-width:1050px;margin:auto;padding:28px 18px 70px}
-section{margin:30px 0}.section-title{color:var(--gold);font-family:Georgia,serif;font-size:1.7rem;border-bottom:1px solid #45404a;padding-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:linear-gradient(145deg,#242b35,#171b22);border:1px solid #39414d;border-radius:16px;padding:18px;box-shadow:0 12px 28px #0005}
-.coin{width:112px;height:112px;margin:4px auto 16px;border-radius:50%;display:grid;place-items:center;border:5px double #b89a5d;background:radial-gradient(circle,#d7c18b,#7b6338);color:#352a17;font-size:2rem;box-shadow:inset 0 0 15px #fff7,0 5px 15px #0008}
-.card h3{text-align:center;margin:8px 0;color:#f0dfb8}.card p{color:var(--muted);font-size:.92rem}
-button{background:var(--gold);border:0;border-radius:9px;padding:10px 15px;font-weight:700;color:#17130c;cursor:pointer}
-input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid #56606e;background:#10151c;color:#fff;margin:5px 0 12px}
-label{font-size:.9rem;color:#d8dce2}textarea{min-height:95px}
-.note{border-left:3px solid var(--gold);padding:10px 14px;background:#ffffff08;color:var(--muted)}
-footer{text-align:center;padding:24px;color:#8993a0;border-top:1px solid #343b46}
-dialog{max-width:480px;width:calc(100% - 30px);border:1px solid #8b754b;border-radius:16px;background:#1b2028;color:#f3f0e8;padding:22px}
-dialog::backdrop{background:#000b}.actions{display:flex;gap:10px;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans JP",sans-serif;background:#f5f6f8;color:#20242b}
+header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#a98742}
+nav a{color:#333;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{background:linear-gradient(120deg,#18212c,#384553);color:white;padding:76px 22px}
+.hero-inner{max-width:1100px;margin:auto}
+.hero small{color:#d8bd81;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:42px;margin:15px 0}
+.hero p{color:#d5dbe2;line-height:1.9}
+.wrap{max-width:1100px;margin:45px auto;padding:0 22px}
+.section-title{font-size:26px;margin-bottom:8px}
+.sub{color:#777;margin-top:0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+input,select{padding:13px;border:1px solid #d9dde3;border-radius:8px;background:white;font-size:15px}
+input{flex:1;min-width:200px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:white;border:1px solid #e7e9ed;border-radius:13px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #17212c12}
+.product-image{height:190px;background:#edf0f3;display:flex;align-items:center;justify-content:center;font-size:65px}
+.card-body{padding:20px}
+.tag{font-size:11px;color:#8b713e;background:#f7f1e5;padding:6px 9px;border-radius:20px}
+.card h3{font-size:18px;margin:15px 0 8px}
+.desc{font-size:13px;color:#777;line-height:1.7;min-height:42px}
+.price{font-size:23px;font-weight:bold;margin:16px 0}
+.status{font-size:12px;color:#777}
+.btn{border:0;background:#202c39;color:white;padding:12px 17px;border-radius:7px;cursor:pointer;width:100%;font-size:14px}
+.btn:hover{background:#a98742}
+.about{background:white;border:1px solid #e7e9ed;padding:28px;border-radius:12px;line-height:1.9;color:#555}
+footer{background:#18212c;color:#cbd2da;padding:35px 22px;text-align:center;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;padding:28px;border-radius:14px;max-width:460px;width:100%}
+.close{float:right;border:0;background:#eee;padding:8px 12px;border-radius:6px;cursor:pointer}
+@media(max-width:650px){.hero h1{font-size:31px}nav a{margin-left:10px;font-size:12px}.logo{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">Numismatic Collection</div>
- <h1>My Coin Collection</h1>
- <p>世界のコインと銀貨を楽しむ、個人コレクションのページ</p>
+<div class="nav">
+<div class="logo">MY <span>COIN</span> SHOP</div>
+<nav>
+<a href="#products">商品一覧</a>
+<a href="#about">ショップ案内</a>
+</nav>
+</div>
 </header>
+
+<section class="hero">
+<div class="hero-inner">
+<small>WORLD COIN STORE</small>
+<h1>世界のコインを、あなたの手に。</h1>
+<p>世界各国のコインを取り扱うコインショップ。<br>気になる一枚との出会いをお楽しみください。</p>
+</div>
+</section>
+
 <main>
-<section>
- <h2 class="section-title">Welcome</h2>
- <p>ようこそ！ここでは、私が集めているコインを紹介しています。歴史やデザイン、銀貨の魅力をゆっくりお楽しみください。</p>
+<section class="wrap" id="products">
+<h2 class="section-title">商品一覧</h2>
+<p class="sub">現在掲載中の商品をご覧いただけます。</p>
+<div class="toolbar">
+<input id="search" type="search" placeholder="商品名・国名で検索..." oninput="renderProducts()">
+<select id="category" onchange="renderProducts()">
+<option value="all">すべての商品</option>
+<option value="外国硬貨">外国硬貨</option>
+<option value="銀貨">銀貨</option>
+<option value="セット">まとめ売り</option>
+</select>
+</div>
+<div class="products" id="productList"></div>
 </section>
-<section>
- <h2 class="section-title">My Collection</h2>
- <div class="grid">
-  <article class="card"><div class="coin">✧</div><h3>Silver Coin</h3><p>銀貨コレクション。発行国や年代、デザインなどを紹介します。</p></article>
-  <article class="card"><div class="coin">★</div><h3>World Coins</h3><p>世界各国のコイン。さまざまな歴史や文化が詰まっています。</p></article>
-  <article class="card"><div class="coin">♜</div><h3>Historical Coins</h3><p>時代を感じられる古銭や記念貨を集めています。</p></article>
- </div>
- <p class="note">※ここは掲載サンプルです。公開前に、実際に紹介したいコインの写真・名称・説明へ差し替えてください。</p>
-</section>
-<section>
- <h2 class="section-title">Silver Value Calculator</h2>
- <div class="card">
-  <label for="weight">銀貨の総重量（g）</label><input id="weight" type="number" min="0" step="0.01" value="27">
-  <label for="purity">銀品位</label><select id="purity"><option value="0.999">99.9%</option><option value="0.925">92.5%</option><option value="0.900" selected>90%</option><option value="0.800">80%</option><option value="0.500">50%</option></select>
-  <label for="price">銀の参考価格（円/g）</label><input id="price" type="number" min="0" value="350">
-  <p>純銀重量：<strong id="fine">24.30</strong> g</p><p>地金参考額：<strong id="value">8,505</strong> 円</p>
-  <p class="muted">※参考計算です。実際の買取価格・コインの収集価値を示すものではありません。</p>
- </div>
-</section>
-<section>
- <h2 class="section-title">Collection Shop</h2>
- <p>コレクションの一部を掲載する予定です。購入を希望される場合は、まずお問い合わせください。</p>
- <div class="grid">
-  <article class="card"><div class="coin">?</div><h3>出品準備中</h3><p>商品写真・年号・状態・価格などを掲載予定。</p><button onclick="openInquiry('出品準備中の商品')">購入について問い合わせ</button></article>
-  <article class="card"><div class="coin">?</div><h3>出品準備中</h3><p>商品写真・年号・状態・価格などを掲載予定。</p><button onclick="openInquiry('出品準備中の商品')">購入について問い合わせ</button></article>
- </div>
- <p class="note">現在は問い合わせ・相談のみです。オンライン決済や自動注文には対応していません。実際の販売・連絡対応は保護者の方と一緒に管理してください。</p>
-</section>
-<section>
- <h2 class="section-title">Contact</h2>
- <p>お問い合わせは、保護者の方と相談のうえ、安全な方法で受け付ける予定です。</p>
+
+<section class="wrap" id="about">
+<h2 class="section-title">ショップ案内</h2>
+<div class="about">
+<strong>MY COIN SHOP</strong><br>
+世界各国のコインを紹介・販売するショップです。<br>
+商品についての質問や購入の相談は、保護者と確認のうえ対応します。<br>
+<br>
+※掲載価格・在庫・状態は変更される場合があります。購入前に必ずご確認ください。<br>
+※現在、サイト上での決済・自動注文受付には対応していません。
+</div>
 </section>
 </main>
-<footer>My Coin Collection · Personal coin collection</footer>
-<dialog id="inquiry">
- <h2>お問い合わせ文を作成</h2><p class="muted">このフォームは送信せず、文章をコピーするだけです。</p>
- <label>商品</label><input id="item" readonly>
- <label>お名前（任意）</label><input id="buyer" placeholder="お名前">
- <label>お問い合わせ内容</label><textarea id="message" placeholder="商品について質問したいこと"></textarea>
- <div class="actions"><button onclick="copyInquiry()">文章をコピー</button><button onclick="document.getElementById('inquiry').close()">閉じる</button></div>
- <p id="copied" class="muted"></p>
-</dialog>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">閉じる</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<footer>
+MY COIN SHOP<br>
+© 2026 MY COIN SHOP
+</footer>
+
 <script>
-const w=document.getElementById('weight'),p=document.getElementById('purity'),r=document.getElementById('price');
-function calc(){let fine=(Number(w.value)||0)*(Number(p.value)||0),val=fine*(Number(r.value)||0);document.getElementById('fine').textContent=fine.toFixed(2);document.getElementById('value').textContent=Math.round(val).toLocaleString('ja-JP')}
-[w,p,r].forEach(x=>x.addEventListener('input',calc));calc();
-function openInquiry(name){document.getElementById('item').value=name;document.getElementById('inquiry').showModal()}
-function copyInquiry(){let t='商品：'+document.getElementById('item').value+'\n名前：'+document.getElementById('buyer').value+'\n内容：'+document.getElementById('message').value;navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='コピーしました').catch(()=>document.getElementById('copied').textContent='コピーできませんでした。文章を選択してコピーしてください。')}
+const products=[
+{
+id:"EC-001",
+name:"エクアドル硬貨 20枚セット",
+country:"エクアドル",
+category:"セット",
+description:"複数種類の流通硬貨20枚セット。中古品のため傷・汚れ・摩耗があります。",
+price:1000,
+stock:1,
+status:"販売準備中",
+image:"🇪🇨 🪙"
+}
+];
+
+function renderProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+const cat=document.getElementById("category").value;
+const list=products.filter(p=>
+(p.name+p.country+p.description).toLowerCase().includes(q)&&
+(cat==="all"||p.category===cat)
+);
+document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`
+<div class="card">
+<div class="product-image">${p.image}</div>
+<div class="card-body">
+<span class="tag">${p.category}</span>
+<h3>${p.name}</h3>
+<div class="desc">${p.description}</div>
+<div class="price">¥${p.price.toLocaleString("ja-JP")}</div>
+<div class="status">商品番号：${p.id} ／ 在庫：${p.stock}セット</div>
+<p class="status">${p.status}</p>
+<button class="btn" onclick="showProduct(${i})">商品詳細を見る</button>
+</div>
+</div>`).join(""):'<p>該当する商品はありません。</p>';
+}
+
+function showProduct(i){
+const p=products.filter(x=>
+(x.name+x.country+x.description).toLowerCase().includes(document.getElementById("search").value.toLowerCase())&&
+(document.getElementById("category").value==="all"||x.category===document.getElementById("category").value)
+)[i];
+if(!p)return;
+document.getElementById("modalContent").innerHTML=`
+<h2>${p.name}</h2>
+<p>商品番号：${p.id}</p>
+<p>国：${p.country}</p>
+<p>分類：${p.category}</p>
+<p>${p.description}</p>
+<h2>¥${p.price.toLocaleString("ja-JP")}</h2>
+<p>在庫：${p.stock}セット</p>
+<p>販売状況：${p.status}</p>
+<p>購入希望の場合は、保護者と相談のうえお問い合わせください。</p>`;
+document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none"}
+renderProducts();
 </script>
-<section id="coin-shop" style="padding:50px 20px;background:#111827;color:white;text-align:center;">
-  <h2 style="font-size:32px;">🛒 COIN SHOP</h2>
-  <p style="color:#cbd5e1;">MY COIN COLLECTION - STORE</p>
-
-  <div style="max-width:420px;margin:30px auto;background:#1f2937;padding:24px;border-radius:16px;text-align:left;">
-
-    <div style="font-size:55px;text-align:center;">🇪🇨 🪙</div>
-
-    <p style="color:#9ca3af;font-size:12px;">PRODUCT No. EC-001</p>
-
-    <h3 style="text-align:center;">エクアドル硬貨 20枚セット</h3>
-
-    <p>国：エクアドル</p>
-    <p>枚数：20枚</p>
-    <p>種類：複数種類の流通硬貨</p>
-    <p>販売形式：まとめ売り</p>
-
-    <p style="font-size:28px;font-weight:bold;color:#fbbf24;text-align:center;">
-      ¥1,000
-    </p>
-
-    <div style="background:#374151;padding:14px;border-radius:10px;margin:15px 0;">
-      <p style="margin:5px 0;">在庫数：1セット</p>
-      <p style="margin:5px 0;color:#fbbf24;font-weight:bold;">● 販売準備中</p>
-    </div>
-
-    <p style="font-size:13px;color:#cbd5e1;">
-      エクアドルの流通硬貨20枚セットです。
-      中古品のため傷や汚れ、摩耗などがあります。
-    </p>
-
-    <p style="text-align:center;background:#374151;padding:12px;border-radius:8px;">
-      購入希望・お問い合わせは保護者と相談のうえ対応します。
-    </p>
-
-    <p style="text-align:center;color:#9ca3af;font-size:12px;">
-      ※掲載内容・在庫・販売条件はお問い合わせ時にご確認ください。
-    </p>
-
-  </div>
-</section>
-  </p>
-
-  </div>
-</section>
-
-</body></html>
+</body>
+</html>
