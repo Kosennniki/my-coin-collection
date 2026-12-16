@@ -116,6 +116,14 @@ description:"複数種類の流通硬貨20枚セット。中古品のため傷�
 price:1000,
 stock:1,
 status:"販売準備中",
+images:[
+"images/ecuador.jpg",
+"images/ecuador2.jpg",
+"images/ecuador3.jpg",
+"images/ecuador4.jpg",
+"images/ecuador5.jpg",
+"images/ecuador6.jpg"
+],
 image:"images/ecuador.jpg"
 }
 ];
@@ -129,7 +137,9 @@ const list=products.filter(p=>
 );
 document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`
 <div class="card">
-<div class="product-image">${p.image}</div>
+<div class="product-image">
+  <img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;">
+</div>
 <div class="card-body">
 <span class="tag">${p.category}</span>
 <h3>${p.name}</h3>
@@ -143,13 +153,28 @@ document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`
 }
 
 function showProduct(i){
+function showProduct(i){
 const p=products.filter(x=>
 (x.name+x.country+x.description).toLowerCase().includes(document.getElementById("search").value.toLowerCase())&&
 (document.getElementById("category").value==="all"||x.category===document.getElementById("category").value)
 )[i];
 if(!p)return;
+
+const photos=p.images||[p.image];
+
 document.getElementById("modalContent").innerHTML=`
 <h2>${p.name}</h2>
+
+<div style="text-align:center;">
+<img id="mainPhoto" src="${photos[0]}" style="width:100%;max-height:350px;object-fit:contain;">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px;">
+${photos.map((photo,index)=>`
+<img src="${photo}" onclick="document.getElementById('mainPhoto').src='${photo}'"
+style="width:65px;height:65px;object-fit:contain;border:1px solid #ccc;cursor:pointer;">
+`).join("")}
+</div>
+</div>
+
 <p>商品番号：${p.id}</p>
 <p>国：${p.country}</p>
 <p>分類：${p.category}</p>
@@ -158,6 +183,7 @@ document.getElementById("modalContent").innerHTML=`
 <p>在庫：${p.stock}セット</p>
 <p>販売状況：${p.status}</p>
 <p>購入希望の場合は、保護者と相談のうえお問い合わせください。</p>`;
+
 document.getElementById("modal").style.display="flex";
 }
 function closeModal(){document.getElementById("modal").style.display="none"}
