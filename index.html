@@ -160,8 +160,7 @@ const p=products.filter(x=>
 if(!p)return;
 
 const photos=p.images||[p.image];
-
-document.getElementById("modalContent").innerHTML=`
+document.getElementById("modalContent").innerHTML=
 <h2>${p.name}</h2>
 
 <div style="text-align:center;">
