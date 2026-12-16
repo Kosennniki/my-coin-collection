@@ -123,7 +123,7 @@ images:[
 "ecuador4.jpg",
 "ecuador5.jpg",
 ],
-image:"images/ecuador.jpg"
+image:"ecuador.jpg"
 }
 ];
 
@@ -151,21 +151,21 @@ document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`
 </div>`).join(""):'<p>該当する商品はありません。</p>';
 }
 
-function showProduct(i){
-const p=products.filter(x=>
-(x.name+x.country+x.description).toLowerCase().includes(document.getElementById("search").value.toLowerCase())&&
-(document.getElementById("category").value==="all"||x.category===document.getElementById("category").value)
-)[i];
+function showProduct(i){document.getElementById("modal").style.display="flex";
+}function showProduct(i){
+const p=products[0];
 if(!p)return;
 
-const photos=p.images||[p.image];
-document.getElementById("modalContent").innerHTML=
+const photos=p.images;
+
+document.getElementById("modalContent").innerHTML=`
 <h2>${p.name}</h2>
 
 <div style="text-align:center;">
 <img id="mainPhoto" src="${photos[0]}" style="width:100%;max-height:350px;object-fit:contain;">
+
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px;">
-${photos.map((photo,index)=>`
+${photos.map(photo=>`
 <img src="${photo}" onclick="document.getElementById('mainPhoto').src='${photo}'"
 style="width:65px;height:65px;object-fit:contain;border:1px solid #ccc;cursor:pointer;">
 `).join("")}
@@ -179,7 +179,8 @@ style="width:65px;height:65px;object-fit:contain;border:1px solid #ccc;cursor:po
 <h2>¥${p.price.toLocaleString("ja-JP")}</h2>
 <p>在庫：${p.stock}セット</p>
 <p>販売状況：${p.status}</p>
-<p>購入希望の場合は、保護者と相談のうえお問い合わせください。</p>`;
+<p>購入希望の場合は、保護者と相談のうえお問い合わせください。</p>
+`;
 
 document.getElementById("modal").style.display="flex";
 }
