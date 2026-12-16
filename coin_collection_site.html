@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Coin Collection</title>
+<style>
+:root{--bg:#101216;--panel:#1b2028;--gold:#d7b56d;--muted:#aeb6c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252b35,#101216 55%);color:#f3f0e8;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.6}
+header{text-align:center;padding:54px 20px 38px;border-bottom:1px solid #343b46}
+.brand{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.5rem);margin:8px 0;color:#f5e8c8}
+header p,.muted{color:var(--muted)}main{max-width:1050px;margin:auto;padding:28px 18px 70px}
+section{margin:30px 0}.section-title{color:var(--gold);font-family:Georgia,serif;font-size:1.7rem;border-bottom:1px solid #45404a;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#242b35,#171b22);border:1px solid #39414d;border-radius:16px;padding:18px;box-shadow:0 12px 28px #0005}
+.coin{width:112px;height:112px;margin:4px auto 16px;border-radius:50%;display:grid;place-items:center;border:5px double #b89a5d;background:radial-gradient(circle,#d7c18b,#7b6338);color:#352a17;font-size:2rem;box-shadow:inset 0 0 15px #fff7,0 5px 15px #0008}
+.card h3{text-align:center;margin:8px 0;color:#f0dfb8}.card p{color:var(--muted);font-size:.92rem}
+button{background:var(--gold);border:0;border-radius:9px;padding:10px 15px;font-weight:700;color:#17130c;cursor:pointer}
+input,textarea,select{width:100%;padding:11px;border-radius:8px;border:1px solid #56606e;background:#10151c;color:#fff;margin:5px 0 12px}
+label{font-size:.9rem;color:#d8dce2}textarea{min-height:95px}
+.note{border-left:3px solid var(--gold);padding:10px 14px;background:#ffffff08;color:var(--muted)}
+footer{text-align:center;padding:24px;color:#8993a0;border-top:1px solid #343b46}
+dialog{max-width:480px;width:calc(100% - 30px);border:1px solid #8b754b;border-radius:16px;background:#1b2028;color:#f3f0e8;padding:22px}
+dialog::backdrop{background:#000b}.actions{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">Numismatic Collection</div>
+ <h1>My Coin Collection</h1>
+ <p>世界のコインと銀貨を楽しむ、個人コレクションのページ</p>
+</header>
+<main>
+<section>
+ <h2 class="section-title">Welcome</h2>
+ <p>ようこそ！ここでは、私が集めているコインを紹介しています。歴史やデザイン、銀貨の魅力をゆっくりお楽しみください。</p>
+</section>
+<section>
+ <h2 class="section-title">My Collection</h2>
+ <div class="grid">
+  <article class="card"><div class="coin">✧</div><h3>Silver Coin</h3><p>銀貨コレクション。発行国や年代、デザインなどを紹介します。</p></article>
+  <article class="card"><div class="coin">★</div><h3>World Coins</h3><p>世界各国のコイン。さまざまな歴史や文化が詰まっています。</p></article>
+  <article class="card"><div class="coin">♜</div><h3>Historical Coins</h3><p>時代を感じられる古銭や記念貨を集めています。</p></article>
+ </div>
+ <p class="note">※ここは掲載サンプルです。公開前に、実際に紹介したいコインの写真・名称・説明へ差し替えてください。</p>
+</section>
+<section>
+ <h2 class="section-title">Silver Value Calculator</h2>
+ <div class="card">
+  <label for="weight">銀貨の総重量（g）</label><input id="weight" type="number" min="0" step="0.01" value="27">
+  <label for="purity">銀品位</label><select id="purity"><option value="0.999">99.9%</option><option value="0.925">92.5%</option><option value="0.900" selected>90%</option><option value="0.800">80%</option><option value="0.500">50%</option></select>
+  <label for="price">銀の参考価格（円/g）</label><input id="price" type="number" min="0" value="350">
+  <p>純銀重量：<strong id="fine">24.30</strong> g</p><p>地金参考額：<strong id="value">8,505</strong> 円</p>
+  <p class="muted">※参考計算です。実際の買取価格・コインの収集価値を示すものではありません。</p>
+ </div>
+</section>
+<section>
+ <h2 class="section-title">Collection Shop</h2>
+ <p>コレクションの一部を掲載する予定です。購入を希望される場合は、まずお問い合わせください。</p>
+ <div class="grid">
+  <article class="card"><div class="coin">?</div><h3>出品準備中</h3><p>商品写真・年号・状態・価格などを掲載予定。</p><button onclick="openInquiry('出品準備中の商品')">購入について問い合わせ</button></article>
+  <article class="card"><div class="coin">?</div><h3>出品準備中</h3><p>商品写真・年号・状態・価格などを掲載予定。</p><button onclick="openInquiry('出品準備中の商品')">購入について問い合わせ</button></article>
+ </div>
+ <p class="note">現在は問い合わせ・相談のみです。オンライン決済や自動注文には対応していません。実際の販売・連絡対応は保護者の方と一緒に管理してください。</p>
+</section>
+<section>
+ <h2 class="section-title">Contact</h2>
+ <p>お問い合わせは、保護者の方と相談のうえ、安全な方法で受け付ける予定です。</p>
+</section>
+</main>
+<footer>My Coin Collection · Personal coin collection</footer>
+<dialog id="inquiry">
+ <h2>お問い合わせ文を作成</h2><p class="muted">このフォームは送信せず、文章をコピーするだけです。</p>
+ <label>商品</label><input id="item" readonly>
+ <label>お名前（任意）</label><input id="buyer" placeholder="お名前">
+ <label>お問い合わせ内容</label><textarea id="message" placeholder="商品について質問したいこと"></textarea>
+ <div class="actions"><button onclick="copyInquiry()">文章をコピー</button><button onclick="document.getElementById('inquiry').close()">閉じる</button></div>
+ <p id="copied" class="muted"></p>
+</dialog>
+<script>
+const w=document.getElementById('weight'),p=document.getElementById('purity'),r=document.getElementById('price');
+function calc(){let fine=(Number(w.value)||0)*(Number(p.value)||0),val=fine*(Number(r.value)||0);document.getElementById('fine').textContent=fine.toFixed(2);document.getElementById('value').textContent=Math.round(val).toLocaleString('ja-JP')}
+[w,p,r].forEach(x=>x.addEventListener('input',calc));calc();
+function openInquiry(name){document.getElementById('item').value=name;document.getElementById('inquiry').showModal()}
+function copyInquiry(){let t='商品：'+document.getElementById('item').value+'\n名前：'+document.getElementById('buyer').value+'\n内容：'+document.getElementById('message').value;navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='コピーしました').catch(()=>document.getElementById('copied').textContent='コピーできませんでした。文章を選択してコピーしてください。')}
+</script>
+</body></html>
