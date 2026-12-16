@@ -153,7 +153,6 @@ document.getElementById("productList").innerHTML=list.length?list.map((p,i)=>`
 }
 
 function showProduct(i){
-function showProduct(i){
 const p=products.filter(x=>
 (x.name+x.country+x.description).toLowerCase().includes(document.getElementById("search").value.toLowerCase())&&
 (document.getElementById("category").value==="all"||x.category===document.getElementById("category").value)
